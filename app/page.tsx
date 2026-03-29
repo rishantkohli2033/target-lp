@@ -29,7 +29,7 @@ export default function Home() {
     setConfetti(newConfetti);
   };
 
-  const voucherLink = "https://uplevelrewarded.com/aff_c?offer_id=3120&aff_id=2431";
+  const voucherLink = "https://linkthem.net/aff_c?offer_id=3120&aff_id=2431";
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-gradient-to-br from-black via-red-950 to-red-900">
