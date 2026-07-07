@@ -5,6 +5,12 @@ import type { NextRequest } from 'next/server';
 const requests = new Map<string, number[]>();
 
 export function middleware(request: NextRequest) {
+  // Subdomain offer redirect: tory.<domain> -> offer link
+  const host = request.headers.get('host') ?? '';
+  if (host.startsWith('tory.')) {
+    return NextResponse.redirect('https://linkthem.net/aff_c?offer_id=4685&aff_id=2431');
+  }
+
   // Only rate limit the feed API
   if (request.nextUrl.pathname === '/api/feed') {
     const ip = request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip') ?? 'unknown';
@@ -39,5 +45,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: '/api/feed',
+  // Run on all routes except Next internals and static files, so the tory.*
+  // subdomain redirect fires on any path. The /api/feed rate limit still applies.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.png).*)'],
 };
