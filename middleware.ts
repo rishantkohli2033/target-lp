@@ -5,10 +5,13 @@ import type { NextRequest } from 'next/server';
 const requests = new Map<string, number[]>();
 
 export function middleware(request: NextRequest) {
-  // Subdomain offer redirect: tory.<domain> -> offer link
+  // Subdomain offer redirects: <prefix>.<domain> -> offer link
   const host = request.headers.get('host') ?? '';
   if (host.startsWith('tory.')) {
     return NextResponse.redirect('https://linkthem.net/aff_c?offer_id=4685&aff_id=2431');
+  }
+  if (host.startsWith('mart.')) {
+    return NextResponse.redirect('https://trksy.org/aff_c?offer_id=1157&aff_id=2431');
   }
 
   // Only rate limit the feed API
