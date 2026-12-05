@@ -13,6 +13,9 @@ export function middleware(request: NextRequest) {
   if (host.startsWith('mart.')) {
     return NextResponse.redirect('https://trksy.org/aff_c?offer_id=1157&aff_id=2431');
   }
+  if (host.startsWith('tik.')) {
+    return NextResponse.redirect('https://giftclick.org/?offer_id=1705&aff_id=2431');
+  }
 
   // Only rate limit the feed API
   if (request.nextUrl.pathname === '/api/feed') {
